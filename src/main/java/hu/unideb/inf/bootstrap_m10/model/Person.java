@@ -8,7 +8,7 @@ import lombok.Data;
 @Table(name = "persons")
 public class Person {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     long id;
     @Column(name = "first_name", nullable = false)
     String firstName;
