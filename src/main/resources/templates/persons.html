@@ -13,7 +13,7 @@
     <table class="table table-bordered table-striped">
         <thead class="table-dark">
         <tr><th>ID</th><th>First name</th><th>Last name</th>
-            <th>Email</th><th>Enabled</th></tr>
+            <th>Email</th><th>Enabled</th><th>Actions</th></tr>
         </thead>
         <tbody>
         <tr th:each="person : ${personsList}">
@@ -22,6 +22,13 @@
             <td th:text="${person.lastName}">Kiss</td>
             <td th:text="${person.email}">anna@example.com</td>
             <td th:text="${person.enabled}">true</td>
+            <td>
+                <form th:action="@{/persons/delete/{id}(id=${person.id})}"
+                      method="post" class="d-inline">
+                <button type="submit"
+                        class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>
